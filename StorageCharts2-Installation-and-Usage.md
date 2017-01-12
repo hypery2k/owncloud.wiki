@@ -2,7 +2,8 @@ This app enables a menu entry to see usage statistics for storage usage. This ar
 
 ## StorageChats2 requeriments
 
-* none in special.
+None in special, but some cpu workload have been reported, the problem its poor DBMS engine such as Mysql, see similar issues at OC bugtracker.
+Now that SC2 supports postgresql correctly **its recomended that use the postgresql, due many issues are at OC core related to performance when using the Mysql or MariaDB databases** engine!
 
 ## Installation
 
