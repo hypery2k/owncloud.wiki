@@ -45,13 +45,10 @@ You can set the path to `/oc_testing/mysql/roundcube/` (step 2), `http://roundcu
 
 **IMPORTANT**:  Keep in mind that this only works if owncloud and roundcube are running on the same browser (Same-Origin Policy!)
 
-#### URL reverse proxy setup
+#### Separate server for RC and OC: URL reverse proxy setup
 
 If your using roundcube on another server not same as the used for owncloud installation you must redirect roundcube url to the used roundcubedir in the owncloud web server via a proxy redirect, due roundcube must see the root rounducbe directory in same webserver.
-For apache see http://stuf.ro/internal-redirect-to-external-url-in-apache/ you need to setup a proxy for this, because due to security reasons, see http://javascript.about.com/od/reference/a/frame3.htm 
-http://blog.chromium.org/2008/12/security-in-depth-local-web-pages.html 
-https://groups.google.com/forum/#!msg/google-web-toolkit/MbVNus3h5QY/ftTgPdfM7r0J
-Here minimal instruction. See [issue #33](https://github.com/hypery2k/owncloud/issues/33) for more details
+For Lighttpd are easy like enable the modproxy and then see examles in last section of this page, where u find some more for others.
 
 6. follow the normal instalation and use a virtual (will be the proxy root dir) root directory ( was used `/mail/` in the previously example.
 7. configure a proxy in the webserver that takes as source the real web url of different roundcube in the other webserver.
@@ -87,6 +84,16 @@ The top toolbar (that now in roundcube 1.0X are autohidden) can be disabled, in 
 If some errors may happened, please enable debug loggin in administration in roundcube section, also enable the debug loggin in the owncloud configuration. _Before made a report issue, this information are required_
 
 ## Some Configuration tips
+
+### Example of reverse proxy for lighttpd:
+
+Firts enable the modproxy and then added a new conf file:
+```
+$HTTP["url"] =~ "(^/roundcube/)" {
+   proxy.server  = ( "" => ("" => ( "host" => "<url of roundcube>", "port" => <port of webserver> )))
+   }
+```
+where "<url of roundcube>" are the absolute ip or domain where the "roundcube" path resides, the port are the port of http or https , if use both please configure both.
 
 ### Example of a proxy source for different rc in Nginx
 
@@ -167,6 +174,14 @@ server {
     }
 }
 ```
+
+### Apache 2 tips for reverse proxy and oc
+
+For apache see http://stuf.ro/internal-redirect-to-external-url-in-apache/ you need to setup a proxy for this, because due to security reasons, see http://javascript.about.com/od/reference/a/frame3.htm 
+http://blog.chromium.org/2008/12/security-in-depth-local-web-pages.html 
+https://groups.google.com/forum/#!msg/google-web-toolkit/MbVNus3h5QY/ftTgPdfM7r0J
+Here minimal instruction. See [issue #33](https://github.com/hypery2k/owncloud/issues/33) for more details
+
 
 ### Manual Database Configuration scripts
 
