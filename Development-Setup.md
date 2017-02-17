@@ -1,4 +1,6 @@
-Currently **only Linux and Mac** are supported!
+Currently development of this apps for OC are staled and only support for bugfixes and users contribution, if some has interest in the proyect please post in issues!
+
+The setup here are **only Linux and Mac** !
 
 # Tools Setup
 * Install Java
